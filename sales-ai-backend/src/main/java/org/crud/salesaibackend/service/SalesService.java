@@ -10,6 +10,22 @@ public class SalesService {
 
     public record ForecastPoint(String date, Double actualUnits, Double predictedUnits) {}
 
+    public record ForecastRecord(
+            String forecastId,
+            String forecastDate,
+            String productId,
+            String category,
+            String brand,
+            String storeId,
+            String storeName,
+            String city,
+            int forecastHorizon,
+            double predictedUnits,
+            String predictionTimestamp,
+            String modelName,
+            String modelVersion
+    ) {}
+
     public List < Map < String, Object > > getProducts() {
         return List.of(
                 Map.of("product_id", "P001", "product_name", "Wireless Earbuds", "category", "Electronics"),
@@ -19,16 +35,20 @@ public class SalesService {
 
     public List < Map < String, Object > > getStores() {
         return List.of(
-                Map.of("store_id", "S001", "store_name", "Mumbai Central", "city", "Mumbai"),
-                Map.of("store_id", "S002", "store_name", "Delhi Hub", "city", "Delhi")
+                Map.of("store_id", "S001", "store_name", "Mumbai Central", "city", "Mumbai", "region", "West"),
+                Map.of("store_id", "S002", "store_name", "Delhi Hub", "city", "Delhi", "region", "North")
         );
     }
 
     public Map < String, Object > getKpis() {
         return Map.of(
-                "top_category", Map.of("category", "Electronics", "total_units", 12500),
-                "top_product", Map.of("product_id", "P001", "product_name", "Wireless Earbuds", "total_units", 4200),
-                "predicted_revenue", Map.of("total_revenue", 185000.0),
+                "top_category", Map.of("days", 30, "category", "Electronics", "total_units", 12500.0),
+                "top_product", Map.of("days", 30, "product_id", "P001", "product_name", "Wireless Earbuds", "total_units", 4200.0),
+                "predicted_revenue", Map.of(
+                        "total_predicted_units", 15000.0,
+                        "total_predicted_revenue", 185000.0,
+                        "note", "Mock estimate"
+                ),
                 "at_risk_count", 3
         );
     }
@@ -49,13 +69,21 @@ public class SalesService {
     }
 
     public Map < String, Object > getForecastList(String productId, String storeId, String category) {
-        List < Map < String, Object > > results = List.of(
-                Map.of(
-                        "product_id", productId != null ? productId : "P001",
-                        "store_id", storeId != null ? storeId : "S001",
-                        "category", category != null ? category : "Electronics",
-                        "forecast_date", "2026-11-27",
-                        "predicted_units", 53.2
+        List < ForecastRecord > results = List.of(
+                new ForecastRecord(
+                        "F001",
+                        "2026-11-27",
+                        productId != null ? productId : "P001",
+                        category != null ? category : "Electronics",
+                        "SoundMax",
+                        storeId != null ? storeId : "S001",
+                        "Mumbai Central",
+                        "Mumbai",
+                        7,
+                        53.2,
+                        "2026-11-26T20:00:00",
+                        "xgboost_sales",
+                        "v1.0"
                 )
         );
         return Map.of("count", results.size(), "results", results);
