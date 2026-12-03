@@ -201,7 +201,7 @@ function ChatPanel({ categories, selectedStoreId, selectedStoreName }) {
           type="text"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="Ask a business question…"
+          placeholder="Ask a business question..."
           disabled={busy}
         />
         <button type="submit" className="counter" disabled={busy || !input.trim()}>
