@@ -30,7 +30,7 @@ function DashboardPage() {
         <div className="header-top-row">
           <h1>Sales AI Forecast Tool</h1>
         </div>
-        <p className="subtitle">Databricks-powered forecasts and explanations</p>
+        <p className="subtitle">Databricks-powered forecasts and explanations.</p>
         <TrendBackdrop />
       </header>
 
